@@ -1,0 +1,4 @@
+[
+  {"name": "flow_from_a_clip", "language": "bsl", "glosses": ["flow"], "spans": [[20, 60]], "refs": ["flow.pt"],
+   "cond_image": "examples/signers/signer_2.jpeg"}
+]

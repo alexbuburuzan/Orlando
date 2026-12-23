@@ -1,0 +1,8 @@
+# The f81 anneal on 4 A100 80 GB: same run and output dir, eb 64 = 4 x 4 GPUs x accum 4
+# (phase-1 smoke peaked at 62.8 GB at batch 8 on an H200; batch 4 on 80 GB confirmed by the worst-case memory test).
+includes:
+  - ltx25_bslasl_f81_anneal8k_r256_ffn_muon_eb64_4xb200.yaml
+
+optimization:
+  batch_size: 4
+  gradient_accumulation_steps: 4

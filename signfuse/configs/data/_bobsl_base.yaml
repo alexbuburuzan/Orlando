@@ -1,0 +1,42 @@
+name: bobsl
+root: data/BOBSL
+video_dir: spatial_crop_videos-25fps-18crf
+spottings_csv: phase7_bobsl_top200_spottings.csv
+splits_json: github_annos_surrey/subset2episode.json
+video_durations: video_durations.json     # video_id -> duration (s); for window clamping without opening videos
+
+mouthing:
+  spottings_pkl: mouthing_spottings_v2.pkl
+  keywords_csv: data/bsl_dictionaries/full_bsl_dictionaries.csv
+  intervals_csv: data/BOBSL/derived/mouthing_intervals.csv
+  min_prob: 0.0
+  window_s: 0.6
+
+clip:
+  num_frames: 81                 # WAN-native output window; must satisfy frames % 8 == 1 for the VAE
+  resolution: [512, 512]
+
+window:
+  enabled: true                  # emit one num_frames window per spotting (vs legacy per-spotting clips)
+  pack:
+    max_spots: 1                 # >1 places the window over neighbouring whitelisted signs too; needs prompt.version v3
+
+gloss_ids:                                # caption ids for coded labels: s_007_013_000_shark -> shark02
+  enabled: true                           # false = the map-free shark#000 form
+  reserve_dirs:                           # file stems here are plain gloss ids to number around
+    - signbank/videos                     # (paths are relative to `root`)
+    - signbank/motion_prompts
+
+cond_frame:
+  strategy: outside_gloss        # keyframe candidates: random | outside_gloss. Deterministic per
+                                 # clip; exactly num_candidates, never frame 0 (the latent-0 anchor).
+  num_candidates: 4              # candidates cached per clip; the trainer samples one per step.
+
+cutout:                          # the signer-cutout cache: one zstd array per clip, the video source
+  dir: data/cutouts                        # <dir>/<dataset>/<video_id>/<clip_id>__<colour>.npy.zst
+  fill_on_miss: false            # true runs the pipeline (~22 s/clip, GPU) for clips not yet cached
+  opts: {}                       # CutoutConfig overrides; any change here needs a new dir
+
+slowmo:                          # frame interpolation; 2x fills the 81-frame window from 41 real frames
+  playback_speed: 2              # temporal up-sampling factor: 1 = off, 2 = 2x slow motion
+  strategy: bit                  # GPU-only; runs inside the cutout pipeline, before the matte

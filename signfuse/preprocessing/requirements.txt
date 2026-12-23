@@ -1,0 +1,15 @@
+# Add-ons for running the preprocessing stack inside LTX-2.5's venv (the latent-encoding env).
+# The checkouts themselves are imported from source (preprocessing/*, ../rf-detr/src), not installed.
+#   uv pip install -r preprocessing/requirements.txt     # with VIRTUAL_ENV=../.venv
+
+# sapiens2
+termcolor
+iopath
+prettytable
+
+# rf-detr
+pyDeprecate
+supervision
+
+# BiT
+timm==1.0.28

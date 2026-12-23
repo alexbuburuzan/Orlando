@@ -1,0 +1,53 @@
+name: youtube_asl
+root: data/YouTube-ASL
+raw_video_dir: data/YouTube-SL/youtube-sl-videos   # <video_id>.mp4, cropped per track at load
+segments_csv_dir: csv_segments_v2                  # per-video crop boxes and track time spans
+segment_frames: derived/segment_frames.json        # scripts/index_segment_frames.py
+source_dims: derived/source_dims.json              # scripts/index_source_dims.py; the box's pixel space
+renditions: [youtube-sl-720p]                      # never read the 360p copies: with source_fps, videos indexed at
+                                                   # any other rendition are dropped from targets, windows and the
+                                                   # dataset; without it, raw_video_dir itself must be listed here
+spottings_csv: final_youtubeasl_top200_spottings.csv   # full corpus: final_youtubeasl_spottings.csv
+language: asl
+# No splits_json: the corpus is unsplit, so build() serves train only.
+# No video_durations: windows are clamped at 0 only, and a short segment's tail is zero-padded.
+
+clip:
+  num_frames: 81                 # must satisfy frames % 8 == 1 for the VAE
+  resolution: [512, 512]
+
+window:
+  enabled: true                  # emit one num_frames window per spotting
+  pack:
+    max_spots: 1                 # >1 places the window over neighbouring whitelisted signs too; needs prompt.version v3
+
+gloss_ids:                                # caption ids for coded labels: k_004_054_000_Korea -> korea02
+  enabled: true
+  # No reserve_dirs: every asl_dict stem is itself coded, so reserving them numbers nothing.
+
+cond_frame:
+  strategy: outside_gloss
+  num_candidates: 4
+
+cutout:
+  dir: data/cutouts                        # <dir>/<dataset>/<video_id>/<clip_id>__<colour>.npy.zst
+  fill_on_miss: false
+  opts: {}
+
+slowmo:                          # 2x fills the 81-frame window from 41 real frames
+  playback_speed: 2
+  strategy: bit
+  native_fps_min: 40             # with source_fps: a 50/60 fps video fills the window with its own frames, no BiT
+  min_content_fps: 20            # with source_fps: videos under this many distinct frames per second are dropped
+  skip_repeats: true             # with content_fps: copies at no fixed step (24 fps film in 30 fps) are skipped
+                                 # as the frames are decoded, instead of dropping the video
+
+filter:
+  min_score: 0.0                 # already filtered upstream at 0.650391
+  min_duration_frames: 0
+  max_duration_frames: 60
+  label_whitelist: null
+  label_blacklist: []
+
+load:
+  video: true

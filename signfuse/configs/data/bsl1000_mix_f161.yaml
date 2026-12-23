@@ -1,0 +1,45 @@
+name: mixture
+
+clip:
+  num_frames: 161
+  resolution: [512, 512]
+
+cond_frame:
+  strategy: outside_gloss
+  num_candidates: 4
+
+cutout:
+  dir: data/cutouts_f161
+  faces: data/faces
+  fill_on_miss: false
+
+load:
+  video: true
+
+components:
+  bobsl:
+    dataset:
+      _from: data/bobsl.yaml
+      cutout:
+        dir: data/cutouts_f161   # the component's own tree is what the loader reads (mixture.py)
+      spottings_csv: final_bobsl_spottings.csv
+      mouthing:
+        labels_csv: outputs/selections/bsl1000_final_reuse_720p_2026-10-26/mouthing_bsl1000_ft_all.csv
+        min_pres: 1.0
+        min_pres_outside: 4.5
+      caption_map: outputs/selections/bsl1000_final_reuse_720p_2026-10-26/groups.json
+      clip:
+        num_frames: 161
+      window:
+        source: csv
+        csv: outputs/selections/bsl1000_final_reuse_720p_2026-10-26/windows_bobsl.csv
+      filter:
+        min_score: 0.6
+      prompt:
+        sorted_p: 0.5
+        reference_captions: true
+        reference_modes: [extra_placeholder]
+        shift:
+          max: 640
+          step: 8
+          p: 0.75

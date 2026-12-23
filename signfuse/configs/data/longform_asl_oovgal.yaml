@@ -1,0 +1,20 @@
+includes:
+  - data/youtube_asl.yaml
+
+# 14 Nov: OOV evaluation gallery (persign/code/spot_gallery_asl.py): other train spottings of the in-context labels, cut as the in-context clips.
+# train spotting of each word in caption context, cut as an in-context clip exactly as the asl1000 training windows
+# (asl1000_f161.yaml's YouTube-ASL settings: source / content fps, full segment frames, durations), 81-frame windows,
+# one window per spotting.
+raw_video_dir: data/YouTube-SL
+source_fps: derived/source_fps.json
+content_fps: derived/content_fps.json
+spottings_csv: derived/longform_asl_oovgal_spots.csv
+segment_frames: derived/segment_frames_full.json
+video_durations: derived/segment_durations.json
+clip:
+  num_frames: 81
+filter:
+  min_score: 0.0
+window:
+  source: csv
+  csv: data/longform/persign/oov_spot/asl/windows.csv   # scripts/select_windows.py --max-spots 1 --all-units

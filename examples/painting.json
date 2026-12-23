@@ -1,0 +1,11 @@
+[
+  {
+    "name": "mona_lisa",
+    "language": "bsl",
+    "glosses": ["good", "mind", "peace", "keep", "breathe"],
+    "spans": [[4, 19], [20, 47], [48, 93], [94, 119], [120, 171]],
+    "mouthings": ["well", "head", "still", "keep", "breathe"],
+    "cond_image": "examples/signers/mona_lisa.png",
+    "seed": 1480031170
+  }
+]

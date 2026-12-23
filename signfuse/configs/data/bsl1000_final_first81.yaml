@@ -1,0 +1,17 @@
+includes:
+  - data/bsl1000_mix_f161.yaml
+
+# BOBSL final labels (2026-10-30, data/BOBSL/final_labels_2026-10-30): the first 81 output frames of every
+# f161 window (extra.cutout_key = the parent, cutout_offset 0). Encode with encode_signfuse.py --latents-from <the f161
+# leaf>: the latents are the head of the parent's (causal VAE), only the conditioning frames are encoded.
+
+clip:
+  num_frames: 81
+
+components:
+  bobsl:
+    dataset:
+      clip:
+        num_frames: 81
+      window:
+        csv: outputs/selections/bsl1000_final_labels_2026-10-30/windows_bobsl_first81.csv

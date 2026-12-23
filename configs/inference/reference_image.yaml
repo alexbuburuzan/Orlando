@@ -1,0 +1,6 @@
+script: inference/lp_extra_kf.py
+env:
+  SHIFT_T: "8"
+  EXTRA_KF: "188"
+args: [--cond, frame0, --sorted-p, "1", --res, "512", --precision, int8-quanto, --text-encoder-8bit]
+spec: {arms: [L81]}

@@ -1,0 +1,18 @@
+includes:
+  - data/asl1000_f81sub.yaml
+
+# asl1000_f81sub with the skip_repeats spans fixed (scripts/remap_skip_repeats.py moves the spots of the 10,412
+# film-rate windows onto the frames their cut-outs actually read; sub-windows re-selected on them), read from
+# cutouts_f161_v2: the f161 cut-outs with the speck-cleaned cut-out + alpha in place of the original where
+# scripts/clean_specks.py changed one (civo: data/speck_clean/build_overlay.py).
+
+cutout:
+  dir: data/cutouts_f161_v2
+
+components:
+  youtube_asl:
+    dataset:
+      cutout:
+        dir: data/cutouts_f161_v2
+      window:
+        csv: outputs/selections/asl1000_final_2026-10-24/windows_youtube_asl_f81_remap.csv

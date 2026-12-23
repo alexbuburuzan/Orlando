@@ -1,0 +1,32 @@
+# The readout's clips (Tab. 4, Appendix E): 41-frame BOBSL windows, cut out and interpolated to 81 frames. Needs only
+# the BOBSL videos and a windows CSV (which also lists the episodes: spottings_csv; docs/understanding.md); no
+# annotation file. scripts/understanding.sh passes the CSV of each clip set. Paths are relative to signfuse/.
+name: bobsl
+root: data
+video_dir: BOBSL/spatial_crop_videos-25fps-18crf       # <episode>.mp4: BOBSL's 444 x 444 signer crops at 25 fps
+spottings_csv: subsets/readout_windows/tab4_test.csv   # relative to root
+splits_json: null
+
+clip:
+  num_frames: 81
+  resolution: [512, 512]
+window:
+  enabled: true
+  source: csv
+  csv: data/subsets/readout_windows/tab4_test.csv
+prompt:
+  version: v3
+gloss_ids:
+  enabled: false
+cond_frame:
+  strategy: outside_gloss
+  num_candidates: 4
+load:
+  video: true
+  latent: false
+cutout:
+  dir: data/cutouts            # <dir>/bobsl/<episode>/<clip>__<colour>.npy.zst
+  fill_on_miss: false
+slowmo:
+  playback_speed: 2
+  strategy: bit

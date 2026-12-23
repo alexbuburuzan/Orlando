@@ -1,0 +1,12 @@
+includes:
+  - data/_bobsl_base.yaml
+
+filter:
+  min_score: 0.0
+  min_duration_frames: 0
+  max_duration_frames: 60
+  label_whitelist: null
+  label_blacklist: []
+
+load:
+  video: true

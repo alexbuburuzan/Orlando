@@ -1,0 +1,35 @@
+name: bsldict
+root: data/bsl_dictionaries
+video_dir: bsldict_cropped            # one mp4 per coded gloss id, already square
+frame_index: derived/bsldict_cropped_frames.json   # scan cache; rebuilt when SPAN_RULE changes
+
+supplement:                           # signbank: evaluation only, never training or training references
+  enabled: false
+  video_dir: data/BOBSL/signbank/videos
+  frame_index: data/BOBSL/signbank/derived/signbank_frames.json   # its own, so the bsldict scan stands
+  mouthing: false                     # signbank demonstrators do not mouth: [SPEECH] is None (v3)
+
+clip:
+  num_frames: 81                 # window the sign is centred in; must satisfy frames % 8 == 1
+  resolution: [512, 512]         # square, matching the centre-square crop
+
+# No slowmo block: demonstrations are already signed slowly, and build() rejects playback_speed > 1.
+
+cond_frame:
+  strategy: outside_gloss        # the sign fills the window, so this falls back to the border frames
+  num_candidates: 4
+
+cutout:                          # this dataset's own cache; the slowmo factor is per clip
+  dir: data/cutouts                        # <dir>/<dataset>/<video_id>/<clip_id>__<colour>.npy.zst
+  fill_on_miss: false
+  opts: {}
+
+filter:
+  limit: null                    # keep the first N clips (smoke tests)
+  exclude_glosses: null          # txt of gloss ids to skip
+  source_sizes: null             # allowed source [h, w]
+  label_whitelist: null          # exact gloss ids to keep
+  min_frames: 0                  # drop entries shorter than this many usable (lit) frames
+
+load:
+  video: true

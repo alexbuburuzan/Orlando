@@ -1,0 +1,33 @@
+name: mixture
+
+clip:
+  num_frames: 81
+  resolution: [512, 512]
+
+cond_frame:
+  strategy: outside_gloss
+  num_candidates: 4
+
+cutout:
+  dir: data/cutouts
+  fill_on_miss: false
+
+load:
+  video: true
+
+references:
+  dictionary: bsldict
+  segments: []
+  min_score: 0.0
+  per_video: 1
+  pad_frames: 0
+  resolution: 512
+
+components:
+  bsldict:
+    dataset:
+      _from: data/bsldict.yaml
+      filter:
+        label_whitelist: outputs/selections/bsl1007/glosses.txt
+      prompt:
+        reference_captions: true

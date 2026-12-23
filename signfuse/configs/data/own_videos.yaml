@@ -1,0 +1,19 @@
+includes:
+  - data/bobsl.yaml
+
+# Your own videos with timed sign labels -> the paper's training clips (docs/preprocessing.md). Paths are relative to signfuse/.
+root: data/own
+video_dir: videos                # <root>/videos/*.mp4, one signer facing the camera
+spottings_csv: labels.csv        # video_file, track_id, fps, start_frame, end_frame (inclusive), label, score
+splits_json: null
+video_durations: null
+language: bsl                    # or asl: the sign language the captions name
+mouthing:
+  enabled: false
+gloss_ids:
+  enabled: false
+cutout:
+  dir: data/own/cutouts
+window:
+  source: csv
+  csv: data/own/windows.csv      # written by scripts/select_windows.py

@@ -1,0 +1,17 @@
+includes:
+  - data/asl1000_f161.yaml
+
+# Short-clip phase (81 output frames = 41 source frames at slowmo 2x, or 81 in a native-rate window): one sub-window
+# inside each f161 window, holding the most targets (scripts/select_subwindows.py), read from the parent's f161 cutout
+# (extra.cutout_key / cutout_offset), so nothing is cut again.
+
+clip:
+  num_frames: 81
+
+components:
+  youtube_asl:
+    dataset:
+      clip:
+        num_frames: 81
+      window:
+        csv: outputs/selections/asl1000_final_2026-10-24/windows_youtube_asl_f81.csv

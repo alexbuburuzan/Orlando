@@ -1,0 +1,24 @@
+name: mixture
+
+clip:
+  num_frames: 81                 # every component must match this; one latent store, one geometry
+  resolution: [512, 512]
+
+cond_frame:
+  strategy: outside_gloss
+  num_candidates: 4
+
+# The cutout cache; each component's clips are keyed by clip id, so they cannot cross.
+cutout:
+  dir: data/cutouts                        # <dir>/<dataset>/<video_id>/<clip_id>__<colour>.npy.zst
+  fill_on_miss: false
+
+load:
+  video: true
+
+# A mapping, not a list, so `components.<name>.dataset.<key>=<value>` works as a CLI/--override dotlist.
+components:
+  bobsl:
+    dataset: {_from: data/bobsl.yaml}
+  bsldict:
+    dataset: {_from: data/bsldict.yaml}

@@ -1,0 +1,9 @@
+includes:
+  - data/bobsl.yaml
+
+window:
+  source: csv
+  csv: outputs/selections/bsl1000_unseen/windows_bobsl_refs.csv
+
+filter:
+  min_score: 0.65

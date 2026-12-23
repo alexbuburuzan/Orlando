@@ -1,0 +1,11 @@
+includes:
+  - data/bobsl.yaml
+
+# 14 Nov: BSL long-form in-context words without a store clip -> the most confident train-split BOBSL spotting of the
+# word, cut as an in-context clip (LTX-2.5 longform/bsl/spot). Same recipe as icl_never_spot.yaml, other windows, any score.
+window:
+  source: csv
+  csv: data/longform/bsl/spot/windows.csv
+
+filter:
+  min_score: 0.0

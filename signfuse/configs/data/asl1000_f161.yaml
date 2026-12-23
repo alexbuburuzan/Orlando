@@ -1,0 +1,54 @@
+name: mixture
+
+# asl1000: the final 1000 ASL groups (outputs/selections/asl1000_final_2026-10-24/, named by
+# LTX-2.5 scripts/gloss_merge_review/vocab1000/), windows from logs/mouthing_1000/select_windows_final.sh.
+# Earlier selections: outputs/selections/asl1000_720p/ (720p, content rate >= 20 fps), asl1000/ (pre-ban).
+# 161 output frames = 81 source frames at slowmo 2x.
+
+clip:
+  num_frames: 161
+  resolution: [512, 512]
+
+cond_frame:
+  strategy: outside_gloss
+  num_candidates: 4
+
+cutout:
+  dir: data/cutouts_f161
+  faces: data/faces
+  fill_on_miss: false
+
+load:
+  video: true
+
+components:
+  youtube_asl:
+    dataset:
+      _from: data/youtube_asl.yaml
+      cutout:
+        dir: data/cutouts_f161   # the component's own tree is what the loader reads (mixture.py)
+      caption_map: outputs/selections/asl1000_final_2026-10-24/groups.json
+      mouthing:
+        labels_csv: outputs/selections/asl1000_final_2026-10-24/mouthing_asl1000_xfer_bslmstar.csv
+        min_pres: 1.0
+        min_pres_outside: 4.5
+      prompt:
+        sorted_p: 0.5
+        reference_captions: true
+        reference_modes: [extra_placeholder]
+        shift:
+          max: 640
+          step: 8
+          p: 0.75
+      # 720p where it exists, else 360p; videos at >= 40 fps read 161 real frames, the rest 81 + BiT.
+      raw_video_dir: data/YouTube-SL
+      source_fps: derived/source_fps.json                # scripts/index_source_fps.py
+      content_fps: derived/content_fps.json              # scripts/measure_content_fps.py: doubled 60 fps -> 30
+      spottings_csv: final_youtubeasl_spottings.csv
+      segment_frames: derived/segment_frames_full.json   # every segment the full CSV references
+      video_durations: derived/segment_durations.json    # segment frames / 25, so windows stay inside the segment
+      clip:
+        num_frames: 161
+      window:
+        source: csv
+        csv: outputs/selections/asl1000_final_2026-10-24/windows_youtube_asl.csv

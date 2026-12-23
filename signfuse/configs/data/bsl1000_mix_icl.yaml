@@ -1,0 +1,25 @@
+includes:
+  - data/bsl1000_mix.yaml
+
+references:
+  dictionary: bsldict
+  segments: [bobsl]
+  segments_per_gloss: 8
+  min_score: 0.0
+  per_video: 1
+  pad_frames: 0
+  resolution: 512
+
+components:
+  bobsl:
+    dataset:
+      prompt:
+        reference_captions: true
+  youtube_bsl:
+    dataset:
+      prompt:
+        reference_captions: true
+  bsldict:
+    dataset:
+      prompt:
+        reference_captions: true

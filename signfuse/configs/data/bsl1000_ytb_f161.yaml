@@ -1,0 +1,48 @@
+name: mixture
+
+clip:
+  num_frames: 161
+  resolution: [512, 512]
+
+cond_frame:
+  strategy: outside_gloss
+  num_candidates: 4
+
+cutout:
+  dir: data/cutouts_f161
+  faces: data/faces
+  fill_on_miss: false
+
+load:
+  video: true
+
+components:
+  youtube_bsl:
+    dataset:
+      _from: data/youtube_bsl.yaml
+      cutout:
+        dir: data/cutouts_f161   # the component's own tree is what the loader reads (mixture.py)
+      caption_map: outputs/selections/bsl1000_final_reuse_720p_2026-10-26/groups.json
+      mouthing:
+        labels_csv: outputs/selections/bsl1000_final_reuse_720p_2026-10-26/mouthing_ytbsl1000_bslmstar.csv
+        min_pres: 1.0
+        min_pres_outside: 4.5
+      prompt:
+        sorted_p: 0.5
+        reference_captions: true
+        reference_modes: [extra_placeholder]
+        shift:
+          max: 640
+          step: 8
+          p: 0.75
+      raw_video_dir: data/YouTube-SL
+      source_fps: derived/source_fps.json
+      spottings_csv: final_youtubebsl_spottings.csv
+      video_durations: derived/segment_durations.json
+      clip:
+        num_frames: 161
+      slowmo:
+        native_fps_min: 40
+      window:
+        source: csv
+        csv: outputs/selections/bsl1000_final_reuse_720p_2026-10-26/windows_youtube_bsl.csv

@@ -1,0 +1,6 @@
+[
+  {"name": "hello_welcome", "language": "bsl", "glosses": ["hello", "welcome"], "spans": [[4, 44], [45, 76]],
+   "cond_image": "examples/signers/signer_1.jpeg", "seed": 1462395450},
+  {"name": "house_beautiful", "language": "bsl", "glosses": ["house", "beautiful"],
+   "cond_image": "examples/signers/signer_2.jpeg"}
+]

@@ -1,0 +1,11 @@
+includes:
+  - data/bobsl.yaml
+
+# 12 Nov: held-out BOBSL spottings of never-seen signs, cut as in-context clips for the in-context test
+# (LTX-2.5 geneval_icl/spot). Same recipe as bsl1000_unseen_bobsl.yaml, other windows.
+window:
+  source: csv
+  csv: data/geneval_icl/spot_fill.csv
+
+filter:
+  min_score: 0.65

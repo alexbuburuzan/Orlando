@@ -1,0 +1,19 @@
+includes:
+  - data/bobsl.yaml
+
+# In-context clips of scripts/english_to_gloss.sh bsl: the windows of scripts/t2g/t2g_clips.py, cut out like the training
+# clips. Needs only the BOBSL videos; the script passes window.csv and spottings_csv (which lists the episodes).
+root: data/t2g/bsl
+video_dir: videos                # <episode>.mp4, BOBSL's 444 x 444 signer crops at 25 fps
+spottings_csv: null
+splits_json: null
+video_durations: null
+mouthing:
+  enabled: false
+gloss_ids:
+  enabled: false
+cutout:
+  dir: data/t2g/bsl/cutouts
+window:
+  source: csv
+  csv: null

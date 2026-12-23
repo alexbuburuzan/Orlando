@@ -1,0 +1,11 @@
+includes:
+  - data/bsl1000_mix_f161.yaml
+
+# BOBSL final labels (2026-10-30) over the whole f161 windows: the later 161-frame phase, and the clips the
+# counterfactual reference picks are cut from (encode_signfuse.py --reference-list).
+
+components:
+  bobsl:
+    dataset:
+      window:
+        csv: outputs/selections/bsl1000_final_labels_2026-10-30/windows_bobsl_f161.csv

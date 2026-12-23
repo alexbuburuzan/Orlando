@@ -1,0 +1,24 @@
+includes:
+  - data/youtube_asl.yaml
+
+# In-context clips of scripts/english_to_gloss.sh asl: the spottings of scripts/t2g/asl_clips.py, one 81-frame window each
+# (scripts/select_windows.py), cut out like the YouTube-ASL training clips. The script passes spottings_csv and window.csv.
+root: data/t2g/asl
+raw_video_dir: data/t2g/asl/videos           # the source videos, in the subfolders that index/source_fps.json names
+renditions: null                             # any copy of a video will do
+segments_csv_dir: captions
+source_dims: index/source_dims.json          # scripts/index_source_dims.py
+source_fps: index/source_fps.json            # scripts/index_source_fps.py
+content_fps: index/content_fps.json          # scripts/measure_content_fps.py
+segment_frames: index/segment_frames.json    # scripts/index_segment_frames.py
+video_durations: tables/segment_durations.json   # scripts/t2g/asl_tables.py
+spottings_csv: null
+mouthing:
+  enabled: false
+gloss_ids:
+  enabled: false
+cutout:
+  dir: data/t2g/asl/cutouts
+window:
+  source: csv
+  csv: null

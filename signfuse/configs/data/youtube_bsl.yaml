@@ -1,0 +1,47 @@
+name: youtube_bsl
+root: data/YouTube-BSL
+raw_video_dir: data/YouTube-SL/youtube-sl-videos   # <video_id>.mp4, cropped per track at load
+segments_csv_dir: csv_segments_v2                  # per-video crop boxes and track time spans
+segment_frames: derived/segment_frames.json        # scripts/index_segment_frames.py
+source_dims: derived/source_dims.json              # scripts/index_source_dims.py; the box's pixel space
+renditions: [youtube-sl-720p]
+spottings_csv: final_youtubebsl_top200_spottings.csv   # full corpus: final_youtubebsl_spottings.csv
+language: bsl
+# No splits_json: the corpus is unsplit, so build() serves train only.
+# No video_durations: windows are clamped at 0 only, and a short segment's tail is zero-padded.
+
+clip:
+  num_frames: 81                 # must satisfy frames % 8 == 1 for the VAE
+  resolution: [512, 512]
+
+window:
+  enabled: true                  # emit one num_frames window per spotting
+  pack:
+    max_spots: 1                 # >1 places the window over neighbouring whitelisted signs too; needs prompt.version v3
+
+gloss_ids:                                # caption ids for coded labels: d_001_002_000_dog -> dog02
+  enabled: true
+  # No reserve_dirs: every bsldict stem is itself coded, so reserving them numbers nothing.
+
+cond_frame:
+  strategy: outside_gloss
+  num_candidates: 4
+
+cutout:
+  dir: data/cutouts                        # <dir>/<dataset>/<video_id>/<clip_id>__<colour>.npy.zst
+  fill_on_miss: false
+  opts: {}
+
+slowmo:                          # 2x fills the 81-frame window from 41 real frames
+  playback_speed: 2
+  strategy: bit
+
+filter:
+  min_score: 0.0                 # already filtered upstream
+  min_duration_frames: 0
+  max_duration_frames: 60
+  label_whitelist: null
+  label_blacklist: []
+
+load:
+  video: true

@@ -1,0 +1,35 @@
+# f81 anneal: the 25k recipe's final stage, on phase 1. Resumes phase 1 at step 25,846 (LoRA + full
+# training state, seeded into this run's output dir as run_seed_phase1) and decays 2e-4 -> 1e-5 by cosine over 8,000 steps
+# (to 33,846), no warm-up (as the 25k stage 3). Conditioning as the 25k: a keyframe on every step and frame 0
+# dropped on ~half the rows, caption-shifted rows included (frame0_drop_shifted, new). Everything else = phase 1.
+# eb 64 = 8 x 4 GPUs x accum 2. Variants: _2xb200 (accum 4), _4xa100 (4 x 4 GPUs x accum 4).
+includes:
+  - ltx25_bslasl_f81_phase1_r256_ffn_muon_eb64_4xb200.yaml
+
+model:
+  init_checkpoint: "outputs/ltx25_bslasl_f81_phase1_r256_ffn_muon_eb64_4xb200/run_20261105-112307/checkpoints/lora_weights_step_25846.safetensors"
+  load_checkpoint: "outputs/ltx25_bslasl_f81_anneal8k_r256_ffn_muon_eb64"  # highest step under run_*/checkpoints; seeded with phase-1 25,846
+
+optimization:
+  scheduler_type: "cosine"
+  scheduler_params:
+    warmup_steps: 0
+    eta_min: 1.0e-5
+    total_iters: 8000  # the cosine spans the anneal only (fresh scheduler: phase 1's was constant)
+  steps: 33846
+
+training_strategy:
+  frame0_cond_p: 0.5            # 25k value
+  frame0_drop_shifted: true     # shifted rows may drop frame 0 too (else only the ~25% unshifted rows could)
+  outside_gloss_cond_p: 1.0     # keyframe appended on every step (25k value)
+  keyframe_outside_only: false  # a batch with a sibling-less row keeps its keyframe (own-clip fallback), as the 25k
+  bg_drop:
+    full_frame_p: 0.25          # as phase 2: a quarter of the steps keep every token, background included
+
+checkpoints:
+  interval: 100  # A100 bridge -> B200 hand-overs lose at most 100 steps
+
+wandb:
+  tags: ["ltx2.5", "lora", "dora", "bsl1000", "asl1000", "anneal", "f81", "from-phase1-25846", "cosine8k", "lr2e-4-to-1e-5", "frame0p0.5", "frame0-drop-shifted", "kf-always", "eb64"]
+
+output_dir: "outputs/ltx25_bslasl_f81_anneal8k_r256_ffn_muon_eb64"

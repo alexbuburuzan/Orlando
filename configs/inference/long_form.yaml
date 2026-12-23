@@ -1,0 +1,4 @@
+script: packages/ltx-trainer/scripts/length_probe.py
+env: {}
+args: [--cond, end, --shift, "8", --cap-window, --sorted-p, "1", --win, "10", --fast, --kf-per-window, --res, "512", --precision, int8-quanto, --text-encoder-8bit]
+spec: {cond: frame0, also_end: true, shift: 8}  # the image at frame 0 and one end image per window; arms from the length

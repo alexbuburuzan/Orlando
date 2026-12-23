@@ -1,0 +1,44 @@
+name: mixture
+
+clip:
+  num_frames: 81
+  resolution: [512, 512]
+
+cond_frame:
+  strategy: outside_gloss
+  num_candidates: 4
+
+cutout:
+  dir: data/cutouts
+  fill_on_miss: false
+
+load:
+  video: true
+
+components:
+  bobsl:
+    dataset:
+      _from: data/bobsl.yaml
+      caption_map: outputs/selections/bsl1000/groups.json
+      clip_store: data/BOBSL/clips_bsl1000
+      window:
+        source: csv
+        csv: outputs/selections/bsl1000/windows_bobsl.csv
+      filter:
+        min_score: 0.6
+  youtube_bsl:
+    dataset:
+      _from: data/youtube_bsl.yaml
+      renditions: null
+      caption_map: outputs/selections/bsl1000/groups.json
+      clip_store: data/YouTube-BSL/clips_bsl1000
+      spottings_csv: final_youtubebsl_spottings.csv
+      window:
+        source: csv
+        csv: outputs/selections/bsl1000/windows_youtube_bsl.csv
+  bsldict:
+    dataset:
+      _from: data/bsldict.yaml
+      caption_map: outputs/selections/bsl1000/groups.json
+      filter:
+        label_whitelist: outputs/selections/bsl1000/glosses.txt

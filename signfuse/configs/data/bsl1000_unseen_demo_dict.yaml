@@ -1,0 +1,8 @@
+includes:
+  - data/bsldict.yaml
+
+supplement:                           # evaluation set: signbank entries may serve as its references
+  enabled: true
+
+filter:
+  label_whitelist: outputs/selections/bsl1000_unseen_demo/glosses.txt

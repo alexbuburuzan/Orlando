@@ -1,0 +1,18 @@
+includes:
+  - data/bsl1000_mix_f161.yaml
+
+# BOBSL final labels (2026-10-30, data/BOBSL/final_labels_2026-10-30): the 17,452 windows whose best
+# 81-frame sub-window holds more targets than their first 81 frames. Only these need an f81 encode; every other
+# BOBSL window trains on the first 11 latent frames of its f161 latent. Read from the parent f161 cutout
+# (extra.cutout_key / cutout_offset), nothing is cut again.
+
+clip:
+  num_frames: 81
+
+components:
+  bobsl:
+    dataset:
+      clip:
+        num_frames: 81
+      window:
+        csv: outputs/selections/bsl1000_final_labels_2026-10-30/windows_bobsl_f81_offset.csv

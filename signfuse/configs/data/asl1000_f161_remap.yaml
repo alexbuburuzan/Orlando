@@ -1,0 +1,16 @@
+includes:
+  - data/asl1000_f161.yaml
+
+# asl1000_f161 with the skip_repeats spans fixed (scripts/remap_skip_repeats.py), read from cutouts_f161_v2 (the
+# speck-cleaned overlay), as asl1000_f81sub_remap.yaml, minus the 276 windows the remap left without a spot.
+
+cutout:
+  dir: data/cutouts_f161_v2
+
+components:
+  youtube_asl:
+    dataset:
+      cutout:
+        dir: data/cutouts_f161_v2
+      window:
+        csv: outputs/selections/asl1000_final_2026-10-24/windows_youtube_asl_remap_nonempty.csv

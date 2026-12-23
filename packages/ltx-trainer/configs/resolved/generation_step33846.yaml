@@ -1,0 +1,167 @@
+acceleration:
+  load_text_encoder_in_8bit: true
+  mixed_precision_mode: bf16
+  offload_optimizer_during_validation: true
+  quantization: int8-quanto
+checkpoints:
+  interval: 100
+  keep_every_n_steps: 2000
+  keep_last_n: 2
+  no_resume: false
+  precision: bfloat16
+  save_training_state: full
+  stop_before_time_limit_min: 20.0
+data:
+  clip_list: null
+  num_dataloader_workers: 8
+  prefetch_factor: 4
+  preprocessed_data_root: data/latents/phase1_bslasl_f81_ltx25
+  source_homogeneous_batches: false
+  source_oversample: null
+fixed_eval:
+  batch_size: 16
+  clip_list: data/subsets/phase1/eval_loss_phase1.txt
+  conditional_gap: true
+  interval: 1000
+  run_initial: true
+  seed: 0
+  sigmas:
+  - 0.2
+  - 0.45
+  - 0.7
+  - 0.9
+flow_matching:
+  timestep_sampling_mode: shifted_logit_normal
+  timestep_sampling_params: {}
+hub:
+  hub_model_id: null
+  push_to_hub: false
+lora:
+  alpha: 256
+  dropout: 0.0
+  rank: 256
+  target_modules:
+  - to_k
+  - to_q
+  - to_v
+  - to_out.0
+  - ff.net.0.proj
+  - ff.net.2
+  use_dora: true
+model:
+  audio_vae_path: checkpoints/LTX-2.5/vae/ltx-2.5-audio-vae-bf16.safetensors
+  init_checkpoint: outputs/ltx25_bslasl_f81_phase1_r256_ffn_muon_eb64_4xb200/run_20261105-112307/checkpoints/lora_weights_step_25846.safetensors
+  load_checkpoint: outputs/ltx25_bslasl_f81_anneal8k_r256_ffn_muon_eb64
+  model_path: checkpoints/LTX-2.5/diffusion_models/ltx-2.5-22b-dev-transformer-bf16.safetensors
+  text_encoder_path: checkpoints/LTX-2.5/text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors
+  training_mode: lora
+  video_vae_path: checkpoints/LTX-2.5/vae/ltx-2.5-video-vae-conv-bf16.safetensors
+optimization:
+  batch_size: 8
+  enable_gradient_checkpointing: true
+  gradient_accumulation_steps: 2
+  learning_rate: 0.0002
+  max_grad_norm: 1.0
+  optimizer_params:
+    adjust_lr_fn: match_rms_adamw
+    momentum: 0.95
+    weight_decay: 0.0
+  optimizer_type: muon
+  scheduler_params:
+    eta_min: 1.0e-05
+    total_iters: 8000
+    warmup_steps: 0
+  scheduler_type: cosine
+  steps: 33846
+output_dir: outputs/ltx25_bslasl_f81_anneal8k_r256_ffn_muon_eb64/run_20261109-195723
+seed: 42
+training_strategy:
+  audio_latents_dir: audio_latents
+  bg_drop:
+    full_frame_p: 0.25
+    keyframe: own
+    min_foreground: 0.05
+    min_keep_frac: 0.25
+    prior_k: 20
+    prior_min_score: 0.5
+    prior_mirror: false
+    rule: footprint
+  caption_shift_p: 0.75
+  cond_dropout_p: 0.0
+  cross_clip_cond_frame_idx: 250
+  cross_clip_cond_gap: !!python/tuple
+  - 100
+  - 300
+  cross_clip_cond_p: 1.0
+  first_frame_conditioning_p: 0.1
+  frame0_cond_p: 0.5
+  frame0_drop_shifted: true
+  gloss_loss_weight: 1.0
+  in_context:
+    dict_p: 0.5
+    dict_source: bsldict
+    drop_first_latent: true
+    faces: null
+    max_ref_frames: 16
+    pairing: counterfactual
+    pairing_file: data/latents/cfrefs_f161_final_ltx25/counterfactual_refs_phase1_f81.json
+    ref_root: data/latents/cfrefs_f161_final_ltx25/ref_latents
+    reference_p: 0.5
+    reference_spots: extra
+    y_offset_px: null
+  keyframe_outside_only: false
+  mask_padded_tail: false
+  name: keyframe_conditioning
+  non_gloss_loss_weight: 0.2
+  outside_gloss_cond_p: 1.0
+  text_only_sources: []
+  with_audio: false
+validation:
+  audio_cfg_scale: 7.0
+  audio_modality_guidance_scale: 3.0
+  audio_stg_scale: 1.0
+  frame_rate: 25.0
+  generate_audio: false
+  generate_video: true
+  guidance_rescale: 0.7
+  images: null
+  include_reference_in_output: false
+  inference_steps: 30
+  interval: null
+  negative_prompt: worst quality, inconsistent motion, blurry, jittery, distorted
+  prompts: []
+  reference_downscale_factor: 1
+  reference_videos: null
+  samples: []
+  seed: 42
+  skip_initial_validation: true
+  stg_blocks:
+  - 28
+  video_cfg_scale: 3.0
+  video_dims: !!python/tuple
+  - 512
+  - 512
+  - 81
+  video_modality_guidance_scale: 3.0
+  video_stg_scale: 1.0
+wandb:
+  enabled: true
+  entity: null
+  log_validation_videos: false
+  project: ltx-2-bobsl
+  resume: true
+  tags:
+  - ltx2.5
+  - lora
+  - dora
+  - bsl1000
+  - asl1000
+  - anneal
+  - f81
+  - from-phase1-25846
+  - cosine8k
+  - lr2e-4-to-1e-5
+  - frame0p0.5
+  - frame0-drop-shifted
+  - kf-always
+  - eb64

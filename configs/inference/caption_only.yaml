@@ -1,0 +1,7 @@
+script: inference/length_probe_outline3.py
+env:
+  OUTLINE_KIND: {bsl: bobsl_t0.5, asl: yasl_t0.5}  # the average signer outline of each language's training clips
+  FILL: adaptive
+  FULL_LAST: "1"
+args: [--cond, none, --sorted-p, "1", --res, "512", --precision, int8-quanto, --text-encoder-8bit]
+spec: {arms: [L81], cond_image: none__gray.png}  # no image is read; the name only satisfies the wrapper

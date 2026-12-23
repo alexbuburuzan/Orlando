@@ -1,0 +1,55 @@
+includes:
+  - ltx25_bsl1000_icl_r256_ffn_muon_eb64_4xb200.yaml
+
+# The first job starts from the 25k BSL LoRA (DoRA magnitudes re-initialised so it keeps its function)
+model:
+  init_checkpoint: "outputs/ltx25_bsl1000_icl_r256_ffn_muon_eb64_lr2e-4_4xb200/run_20260920-125428/checkpoints/lora_weights_step_25000.safetensors"
+  load_checkpoint: "outputs/ltx25_bslasl_f81_phase1_r256_ffn_muon_eb64_4xb200"  # chained jobs resume from the highest step under run_*/checkpoints (searched recursively); empty dir = fresh start
+
+lora:
+  use_dora: true  # phase 1 is DoRA (the included base is plain LoRA)
+
+data:
+  preprocessed_data_root: "data/latents/phase1_bslasl_f81_ltx25"
+
+optimization:
+  learning_rate: 2e-4
+  scheduler_type: "constant"
+  scheduler_params:
+    warmup_steps: 200  # a short warm-up (warm 25k weights, fresh Muon state); 1% -> 100% of the lr
+  steps: 30000
+  batch_size: 8
+  gradient_accumulation_steps: 2
+
+training_strategy:
+  frame0_cond_p: 1.0
+  outside_gloss_cond_p: 0.5
+  cross_clip_cond_p: 1.0
+  keyframe_outside_only: true
+  caption_shift_p: 0.75
+  cross_clip_cond_gap: [100, 300]
+  bg_drop:
+    keyframe: own  # the keyframe keeps its own silhouette, as sampling does (not the clip footprint unioned with the sibling's)
+  in_context:
+    ref_root: "data/latents/cfrefs_f161_final_ltx25/ref_latents"
+    pairing: "counterfactual"
+    pairing_file: "data/latents/cfrefs_f161_final_ltx25/counterfactual_refs_phase1_f81.json"
+    reference_p: 0.5
+    max_ref_frames: 16
+
+fixed_eval:
+  clip_list: "data/subsets/phase1/eval_loss_phase1.txt"
+  interval: 1000
+  batch_size: 16
+
+checkpoints:
+  interval: 200
+  keep_last_n: 2
+  keep_every_n_steps: 2000  # permanent weights snapshots (2.6 GB each); a multiple of interval
+  stop_before_time_limit_min: 20
+  save_training_state: "full"
+
+wandb:
+  tags: ["ltx2.5", "lora", "dora", "bsl1000", "asl1000", "phase1", "f81", "from25k", "in-context", "counterfactual-refs", "bgdrop", "keyframe", "shift0.75-baked", "mouthing-final", "r256", "ffn", "muon", "lr2e-4", "const", "4xb200", "eb64", "xclip100-gap", "no-ownclip-keyframe", "kf-own-mask", "sibling-buckets", "nongloss0.2", "frame0p1", "refshare0.5", "maxref16"]
+
+output_dir: "outputs/ltx25_bslasl_f81_phase1_r256_ffn_muon_eb64_4xb200"

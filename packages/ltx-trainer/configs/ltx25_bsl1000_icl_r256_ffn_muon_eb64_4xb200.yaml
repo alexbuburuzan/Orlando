@@ -1,0 +1,72 @@
+includes:
+  - ltx25_bobsl_keyframe_lora.yaml
+
+lora:
+  rank: 256
+  alpha: 256
+  dropout: 0.0
+  target_modules:
+    - "to_k"
+    - "to_q"
+    - "to_v"
+    - "to_out.0"
+    - "ff.net.0.proj"
+    - "ff.net.2"
+
+data:
+  preprocessed_data_root: "data/latents/bsl1000_bit_1b-matte_promptv3_512x512_f81_icl_ltx25"
+  num_dataloader_workers: 8
+  prefetch_factor: 4
+
+optimization:
+  learning_rate: 2e-4
+  scheduler_type: "cosine"
+  scheduler_params:
+    total_iters: 6000
+    eta_min: 1.0e-5
+  steps: 25000
+  batch_size: 8
+  gradient_accumulation_steps: 2
+  max_grad_norm: 1.0
+  optimizer_type: "muon"
+  optimizer_params:
+    momentum: 0.95
+    weight_decay: 0.0
+    adjust_lr_fn: "match_rms_adamw"
+  enable_gradient_checkpointing: true
+
+training_strategy:
+  name: "keyframe_conditioning"
+  with_audio: false
+  cond_dropout_p: 0.0
+  frame0_cond_p: 0.5
+  outside_gloss_cond_p: 1.0
+  cross_clip_cond_p: 0.5
+  cross_clip_cond_frame_idx: 250
+  gloss_loss_weight: 1.0
+  non_gloss_loss_weight: 0.2
+  in_context:
+    reference_p: 0.5
+    dict_p: 0.5
+    reference_spots: "extra"
+    drop_first_latent: true
+    max_ref_frames: 16
+
+fixed_eval:
+  clip_list: "data/subsets/bsl1000/eval_loss.txt"
+  interval: 1000
+  batch_size: 16
+
+checkpoints:
+  interval: 500
+  keep_last_n: 2
+  save_training_state: "full"
+  precision: "bfloat16"
+
+wandb:
+  enabled: true
+  project: "ltx-2-bobsl"
+  tags: ["ltx2.5", "lora", "bsl1000", "in-context", "extra-refs", "keyframe", "bit-f81", "r256", "ffn", "muon", "lr2e-4", "4xb200", "eb64", "xclip50", "cosine", "nongloss0.2", "frame0p0.5", "maxref16"]
+
+seed: 42
+output_dir: "outputs/ltx25_bsl1000_icl_r256_ffn_muon_eb64_lr2e-4_4xb200"
